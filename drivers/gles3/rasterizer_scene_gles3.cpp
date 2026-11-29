@@ -4753,9 +4753,9 @@ RasterizerSceneGLES3::RasterizerSceneGLES3() {
 		global_defines += "\n#define MAX_LIGHT_DATA_STRUCTS " + itos(config->max_renderable_lights) + "\n";
 		global_defines += "\n#define MAX_DIRECTIONAL_LIGHT_DATA_STRUCTS " + itos(MAX_DIRECTIONAL_LIGHTS) + "\n";
 		global_defines += "\n#define MAX_FORWARD_LIGHTS " + itos(config->max_lights_per_object) + "u\n";
-		global_defines += "\n#define MAX_ROUGHNESS_LOD " + itos(sky_globals.roughness_layers - 1) + ".0\n";
-		print_line(vformat("[ROUGHNESS_DBG] GLES3 roughness_layers=%d", sky_globals.roughness_layers));
-		print_line(vformat("[ROUGHNESS_DBG] GLES3 MAX_ROUGHNESS_LOD=%d", (int)sky_globals.roughness_layers - 1));
+		//global_defines += "\n#define MAX_ROUGHNESS_LOD " + itos(sky_globals.roughness_layers - 1) + ".0\n";
+		//print_line(vformat("[ROUGHNESS_DBG] GLES3 roughness_layers=%d", sky_globals.roughness_layers));
+		//print_line(vformat("[ROUGHNESS_DBG] GLES3 MAX_ROUGHNESS_LOD=%d", (int)sky_globals.roughness_layers - 1));
 		global_defines += "\n#define MAX_DECALS " + itos(config->max_decals) + "\n";
 
 		if (config->force_vertex_shading) {
@@ -4822,6 +4822,10 @@ void fragment() {
 		print_line(vformat("[ROUGHNESS_DBG] GLES3 after GLOBAL_GET: roughness_layers=%d", (int)sky_globals.roughness_layers));
 
 		String global_defines;
+		global_defines += "\n#define MAX_ROUGHNESS_LOD " + itos(sky_globals.roughness_layers - 1) + ".0\n";
+		print_line(vformat("[ROUGHNESS_DBG] GLES3 roughness_layers=%d", sky_globals.roughness_layers));
+		print_line(vformat("[ROUGHNESS_DBG] GLES3 MAX_ROUGHNESS_LOD=%d", (int)sky_globals.roughness_layers - 1));
+
 		global_defines += "#define GLOBAL_SHADER_UNIFORM_TEXTURE_WIDTH_SHIFT " + itos(GLES3::GlobalShaderUniforms::TEXTURE_WIDTH_SHIFT) + "\n";
 		global_defines += "\n#define MAX_DIRECTIONAL_LIGHT_DATA_STRUCTS " + itos(sky_globals.max_directional_lights) + "\n";
 		material_storage->shaders.sky_shader.initialize(global_defines);
