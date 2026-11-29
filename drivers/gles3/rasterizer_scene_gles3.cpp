@@ -4748,6 +4748,10 @@ RasterizerSceneGLES3::RasterizerSceneGLES3() {
 	}
 
 	{
+		sky_globals.roughness_layers = GLOBAL_GET("rendering/reflections/sky_reflections/roughness_layers");
+		print_line(vformat("[ROUGHNESS_DBG] GLES3 after GLOBAL_GET: roughness_layers=%d", (int)sky_globals.roughness_layers));
+
+
 		String global_defines;
 		global_defines += "#define GLOBAL_SHADER_UNIFORM_TEXTURE_WIDTH_SHIFT " + itos(GLES3::GlobalShaderUniforms::TEXTURE_WIDTH_SHIFT) + "\n";
 		global_defines += "\n#define MAX_LIGHT_DATA_STRUCTS " + itos(config->max_renderable_lights) + "\n";
@@ -4818,8 +4822,8 @@ void fragment() {
 
 	{
 		// Initialize Sky stuff
-		sky_globals.roughness_layers = GLOBAL_GET("rendering/reflections/sky_reflections/roughness_layers");
-		print_line(vformat("[ROUGHNESS_DBG] GLES3 after GLOBAL_GET: roughness_layers=%d", (int)sky_globals.roughness_layers));
+		//sky_globals.roughness_layers = GLOBAL_GET("rendering/reflections/sky_reflections/roughness_layers");
+		//print_line(vformat("[ROUGHNESS_DBG] GLES3 after GLOBAL_GET: roughness_layers=%d", (int)sky_globals.roughness_layers));
 
 		String global_defines;
 		global_defines += "#define GLOBAL_SHADER_UNIFORM_TEXTURE_WIDTH_SHIFT " + itos(GLES3::GlobalShaderUniforms::TEXTURE_WIDTH_SHIFT) + "\n";
